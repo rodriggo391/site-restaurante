@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Villa di Lucca | Santo Antônio de Jesus</title>
+<style>
+:root{
+  --ouro:#b08d57; --ouro-claro:#d4af37; --madeira:#2b1d16;
+  --preto:#111111; --cinza:#3a3a3a; --creme:#f7f0e6;
+  --tomate:#c0392b; --laranja:#e67e22; --oliva:#6b7c3f; --verde:#2e5e3a;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
+html{scroll-behavior:smooth}
+body{background:var(--preto);color:var(--creme)}
+header{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(180deg,rgba(17,17,17,.95),rgba(43,29,22,.85));border-bottom:1px solid var(--ouro)}
+.logo{font-size:22px;letter-spacing:2px;color:var(--ouro-claro)}
+.logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--creme)}
+.logo b{border:1px solid var(--ouro);padding:4px 8px;margin-right:8px;color:var(--ouro-claro)}
+#btnMenu{position:fixed;
+  top:70px;          /* desce o botão pra baixo do topo */
+  right:16px;
+  z-index:1001;
+  margin-top:60px;background:none;border:1px solid var(--ouro);color:var(--ouro-claro);font-size:26px;width:48px;height:48px;border-radius:50%;cursor:pointer}
+nav{position:fixed;top:170px;right:2px;z-index:999;width:240px;background:rgba(17,17,17,.97);border:1px solid var(--ouro);border-radius:16px;padding:10px;opacity:0;transform:translateY(-20px) scale(.95);pointer-events:none;transition:all 3s ease}
+nav.aberto{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+nav a{display:block;color:var(--creme);text-decoration:none;padding:13px 14px;border-bottom:1px solid #333;font-size:17px}
+nav a:last-child{border:none}
+nav a:hover{color:var(--laranja);padding-left:22px;transition:.4s}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 24px 60px;background:linear-gradient(rgba(0,0,0,.55),rgba(43,29,22,.85)),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200') center/cover}
+.hero h1{font-size:52px;color:var(--ouro-claro);letter-spacing:3px;text-shadow:0 4px 20px #000}
+.hero p{font-size:19px;font-style:italic;margin:16px 0 28px;max-width:520px}
+.btn{background:linear-gradient(45deg,var(--tomate),var(--laranja));color:#fff;text-decoration:none;padding:15px 34px;border-radius:40px;font-size:18px;box-shadow:0 8px 24px rgba(192,57,43,.5)}
+section{padding:70px 20px;max-width:1100px;margin:auto}
+.reveal{opacity:0;transform:translateY(60px);transition:opacity 4s ease,transform 4s ease}
+.reveal.visivel{opacity:1;transform:translateY(0)}
+h2{text-align:center;font-size:36px;color:var(--ouro-claro);letter-spacing:2px}
+.linha{width:90px;height:3px;margin:14px auto 36px;background:linear-gradient(90deg,var(--verde),var(--creme),var(--tomate));border-radius:3px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:linear-gradient(160deg,var(--cinza),var(--madeira));border:1px solid #554433;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.card img{width:100%;height:200px;object-fit:cover}
+.card div{padding:18px}
+.card h3{color:var(--ouro-claro);font-size:21px;margin-bottom:8px}
+.card p{color:#ddd;font-size:15px;line-height:1.5}
+.preco{color:var(--laranja);font-size:22px;font-weight:bold;margin-top:12px;display:block}
+.tag{display:inline-block;background:var(--oliva);color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;letter-spacing:1px;margin-bottom:8px}
+.tag.vermelha{background:var(--tomate)}
+footer{background:var(--madeira);text-align:center;padding:50px 20px;border-top:1px solid var(--ouro)}
+footer a{color:var(--ouro-claro)}
+@media(max-width:600px){.hero h1{font-size:38px}h2{font-size:29px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img src="https://static.goomer.app/stores/334186/products/mobile_menu/templates/652365/logo_v1779632991.jpeg" alt="Brasão Villa di Lucca" style="width:2cm;height:2cm; border-radius: 11px;display:block;margin:0 auto 20px auto;">VILLA DI LUCCA<small>RESTAURANTE • SANTO ANTÔNIO DE JESUS</small></div>
+  <button id="btnMenu" onclick="toggleMenu()">☰</button>
+</header>
+
+<nav id="menu">
+  <a href="#inicio" onclick="toggleMenu()">🏠 Início</a>
+  <a href="#cardapio" onclick="toggleMenu()">📖 Cardápio</a>
+  <a href="#entradas" onclick="toggleMenu()">🥗 Entradas e Petiscos</a>
+  <a href="#executivos" onclick="toggleMenu()">🍽️ Pratos Executivos</a>
+  <a href="#bebidas" onclick="toggleMenu()">🍷 Bebidas</a>
+  <a href="#sobremesas" onclick="toggleMenu()">🍮 Sobremesas</a>
+  <a href="#trabalhe" onclick="toggleMenu()">💼 Trabalhe Conosco</a>
+</nav>
+
+<div class="hero reveal" id="inicio">
+  <h1>Villa di Lucca</h1>
+  <p>Um pedaço da Itália em Santo Antônio de Jesus. Massas frescas, pizzas no forno e aquele molho de tomate que abraça.</p>
+  <a class="btn" href="#cardapio">Ver o Cardápio</a>
+</div>
+
+<section id="cardapio" class="reveal">
+  <h2>Cardápio</h2><div class="linha"></div>
+  <div class="cards">
+    <div class="card"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800"><div><span class="tag vermelha">FORNO A LENHA</span><h3>Pizza Margherita</h3><p>Molho de tomate fresco, muçarela de búfala, manjericão e azeite trufado.</p><span class="preco">R$ 59,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800"><div><span class="tag">MASSA FRESCA</span><h3>Espaguete à Bolonhesa</h3><p>Carne moída cozida lentamente no tomate, parmesão ralado na hora.</p><span class="preco">R$ 48,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800"><div><span class="tag">RISOTTO</span><h3>Risotto de Camarão</h3><p>Arroz arbóreo cremoso, camarões salteados, limão siciliano e ervas.</p><span class="preco">R$ 72,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800"><div><span class="tag vermelha">DO CHEF</span><h3>Salmão Grelhado</h3><p>Salmão com crosta de ervas, legumes na manteiga e molho de maracujá.</p><span class="preco">R$ 79,90</span></div></div>
+  </div>
+</section>
+
+<section id="entradas" class="reveal">
+  <h2>Entradas e Petiscos</h2><div class="linha"></div>
+  <div class="cards">
+    <div class="card"><img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=800"><div><h3>Bruschetta Italiana</h3><p>Pão italiano tostado, tomate, alho, manjericão e azeite.</p><span class="preco">R$ 28,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=800"><div><h3>Carpaccio</h3><p>Filé fatiado fininho, alcaparras, rúcula e parmesão.</p><span class="preco">R$ 42,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=800"><div><h3>Batata Rústica</h3><p>Com alecrim, páprica defumada e maionese da casa.</p><span class="preco">R$ 26,90</span></div></div>
+  </div>
+</section>
+
+<section id="executivos" class="reveal">
+  <h2>Pratos Executivos</h2><div class="linha"></div>
+  <div class="cards">
+    <div class="card"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800"><div><h3>Filé ao Molho Madeira</h3><p>Carne macia, arroz soltinho, fritas e salada fresca.</p><span class="preco">R$ 44,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1598866594230-a7c12756260f?w=800"><div><h3>Frango à Parmegiana</h3><p>Empanado crocante, molho de tomate, queijo derretido e purê.</p><span class="preco">R$ 39,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800"><div><h3>Nhoque ao Sugo</h3><p>Nhoque de batata macio mergulhado no molho da nonna.</p><span class="preco">R$ 36,90</span></div></div>
+  </div>
+</section>
+
+<section id="bebidas" class="reveal">
+  <h2>Bebidas</h2><div class="linha"></div>
+  <div class="cards">
+    <div class="card"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800"><div><h3>Vinhos Italianos</h3><p>Chianti, Lambrusco e Pinot Grigio, taça ou garrafa.</p><span class="preco">a partir de R$ 24,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800"><div><h3>Sucos Naturais</h3><p>Laranja, maracujá, abacaxi com hortelã e morango.</p><span class="preco">R$ 12,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=800"><div><h3>Drinks da Casa</h3><p>Aperol Spritz, caipirinha e soda italiana.</p><span class="preco">a partir de R$ 22,90</span></div></div>
+  </div>
+</section>
+
+<section id="sobremesas" class="reveal">
+  <h2>Sobremesas</h2><div class="linha"></div>
+  <div class="cards">
+    <div class="card"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800"><div><h3>Tiramisù</h3><p>Mascarpone, café e cacau. O clássico italiano.</p><span class="preco">R$ 24,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=800"><div><h3>Petit Gâteau</h3><p>Bolo quente de chocolate com sorvete de creme.</p><span class="preco">R$ 26,90</span></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800"><div><h3>Panna Cotta</h3><p>Creme suave com calda de frutas vermelhas.</p><span class="preco">R$ 22,90</span></div></div>
+  </div>
+</section>
+
+<section id="trabalhe" class="reveal">
+  <h2>Trabalhe Conosco</h2><div class="linha"></div>
+  <p style="text-align:center;font-size:18px;line-height:1.7">Quer fazer parte da família Villa di Lucca?<br>Envie seu currículo e venha cozinhar, servir e encantar com a gente.</p>
+  <p style="text-align:center;margin-top:28px"><a class="btn" href="mailto:contato@villadilucca.com.br">Enviar Currículo</a></p>
+</section>
+
+<footer>
+  <div class="logo">VL • VILLA DI LUCCA</div>
+  <p style="margin-top:12px">Santo Antônio de Jesus • BA<br>Buon appetito! 🇮🇹</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('menu').classList.toggle('aberto');
+}
+const observer = new IntersectionObserver(function(entradas){
+  entradas.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('visivel'); }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+</script>
+</body>
+</html>
